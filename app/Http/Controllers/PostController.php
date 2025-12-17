@@ -33,11 +33,11 @@ class PostController extends Controller
 
     public function update(PostRequest $request, Post $post)
     {
-        return $this->postRepository->update($post, $request->validated());
+        return $this->postRepository->update($post->id, $request->validated());
     }
 
     public function destroy(Post $post)
     {
-        return $this->postRepository->destroy($post);
+        return $this->postRepository->destroy($post->id);
     }
 }

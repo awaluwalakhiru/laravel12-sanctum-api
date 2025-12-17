@@ -104,7 +104,7 @@ class PostRepository implements PostInterface
 
     public function destroy($id)
     {
-        $post = $this->model->findById($id);
+        $post = $this->model->find($id);
         if ($post) {
             $post->delete();
             $result = customResponse(
